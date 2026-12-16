@@ -62,6 +62,21 @@ bundle exec jekyll serve
 
 起動後、ブラウザで <http://localhost:4000/web/> を開きます。
 
+## 日英切替（バイリンガル対応）
+
+サイトは 1 つの URL のまま日本語と英語を出し分けています（静的ホスティングなのでブラウザ側で判定）．
+
+- 表示言語の決め方: `?lang=ja` / `?lang=en` の指定 → ナビバーの切替ボタンで選んだ言語（localStorage に保存）→ ブラウザの第一言語が日本語なら日本語，それ以外は英語．
+  英語版のリンクを共有したいときは <https://n-haru0524.github.io/web/?lang=en> のように `?lang=en` を付けます．
+- 本文: `<div class="lang-ja" markdown="1">…</div>` と `<div class="lang-en" markdown="1">…</div>` で両方書きます（短い文は `<span class="lang-ja">` / `<span class="lang-en">`）．写真・動画は両方の外に 1 回だけ置きます．
+- front matter: `title_en` / `description_en`（ページ・ブログ・プロジェクト），`subtitle_en` / `profile.more_info_en`（about）．
+  ブログ記事で `title_en` が無いものは，英語表示のときに「Japanese only」の注記が出ます．
+- 業績（`papers.bib`）: 和文の業績には `title_en` / `author_en` / `booktitle_en` / `howpublished_en` / `abbr_en` を付けると英語表示に切り替わり，「(in Japanese)」が付きます．
+- CV: 日本語は `_data/cv.yml`，英語は `_data/cv_en.yml`．
+- タグ名の英訳: `_data/i18n.yml`．
+- 仕組み: `_includes/lang_init.liquid`（判定・切替），`_includes/i18n.liquid`（出し分けの部品）．
+  テーマ（gem）の一部を `_layouts/`・`_includes/` に上書きコピーしているので，al_folio_core を更新したときは差分を確認してください．
+
 ## クレジット
 
 本サイトは [al-folio](https://github.com/alshedivat/al-folio) テーマ（MIT License）をベースにしています。

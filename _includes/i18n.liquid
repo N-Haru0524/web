@@ -1,0 +1,9 @@
+{%- comment -%}
+  日英の文字列を出し分ける．使い方: {% include i18n.liquid ja=page.title en=page.title_en %}
+  en が空なら ja をそのまま表示する．
+{%- endcomment -%}
+{%- if include.en and include.en != '' and include.en != include.ja -%}
+  <span class="lang-ja">{{ include.ja }}</span><span class="lang-en">{{ include.en }}</span>
+{%- else -%}
+  {{ include.ja }}
+{%- endif -%}

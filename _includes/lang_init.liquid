@@ -1,0 +1,108 @@
+{% comment %}
+  日英切替の初期化（_includes/header.liquid の先頭から読み込む）．
+  - ?lang=ja / ?lang=en があればそれを使い，localStorage に保存
+  - なければ localStorage の手動選択
+  - それもなければブラウザの第一言語が日本語なら ja，それ以外は en
+  本文中では class="lang-ja" / class="lang-en" を付けた要素を出し分ける．
+{% endcomment %}
+<style>
+  html[data-lang="en"] .lang-ja,
+  html:not([data-lang="en"]) .lang-en {
+    display: none !important;
+  }
+  #lang-toggle {
+    padding: 0;
+    border: 0;
+    background-color: inherit;
+    color: var(--global-text-color);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #lang-toggle:hover {
+    color: var(--global-hover-color);
+  }
+  .lang-notice {
+    font-size: 0.9rem;
+    opacity: 0.75;
+    border-left: 3px solid var(--global-theme-color);
+    padding-left: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+</style>
+<script>
+  (function () {
+    var KEY = "site-lang";
+    var root = document.documentElement;
+    var titleJa = {{ page.title | default: '' | jsonify }};
+    var titleEn = {{ page.title_en | default: '' | jsonify }};
+    var originalTitle = document.title;
+
+    function store(lang) {
+      try {
+        localStorage.setItem(KEY, lang);
+      } catch (e) {}
+    }
+
+    function detect() {
+      var q = null;
+      try {
+        q = new URLSearchParams(window.location.search).get("lang");
+      } catch (e) {}
+      if (q === "ja" || q === "en") {
+        store(q);
+        return q;
+      }
+      var saved = null;
+      try {
+        saved = localStorage.getItem(KEY);
+      } catch (e) {}
+      if (saved === "ja" || saved === "en") return saved;
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      return /^ja\b/i.test(langs[0] || "") ? "ja" : "en";
+    }
+
+    function apply(lang) {
+      root.setAttribute("data-lang", lang);
+      root.setAttribute("lang", lang);
+      if (titleEn && titleJa) {
+        document.title = lang === "en" ? originalTitle.replace(titleJa, titleEn) : originalTitle;
+      }
+    }
+
+    var current = detect();
+    apply(current);
+
+    window.siteSetLang = function (lang) {
+      if (lang !== "ja" && lang !== "en") return;
+      store(lang);
+      try {
+        var url = new URL(window.location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", lang);
+          history.replaceState(null, "", url.toString());
+        }
+      } catch (e) {}
+      // 目次（CV など）は表示中の言語の見出しから作り直す必要があるので再読み込み
+      if (document.getElementById("toc-sidebar")) {
+        window.location.reload();
+        return;
+      }
+      current = lang;
+      apply(lang);
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      // 非表示側の言語の見出しを目次から除外（common.js の目次生成より先に実行される）
+      var hidden = current === "en" ? ".lang-ja" : ".lang-en";
+      document.querySelectorAll(hidden + " h2, " + hidden + " h3").forEach(function (h) {
+        h.setAttribute("data-toc-skip", "");
+      });
+      var btn = document.getElementById("lang-toggle");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          window.siteSetLang(current === "en" ? "ja" : "en");
+        });
+      }
+    });
+  })();
+</script>

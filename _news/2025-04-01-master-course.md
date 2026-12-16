@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-大阪大学大学院 基礎工学研究科 博士前期課程に進学しました。
+<span class="lang-ja">大阪大学大学院 基礎工学研究科 博士前期課程に進学しました。</span><span class="lang-en">Started the master's program at the Graduate School of Engineering Science, Osaka University.</span>
