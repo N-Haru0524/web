@@ -4,7 +4,7 @@ cv:
   email: nagai[at]hlab.sys.es.osaka-u.ac.jp
   location: Osaka, Japan
   image: ""
-  summary: 多品種少量生産の組立自動化を目指し、各部品のワークフロー制約と動作コストを考慮した組立順序計画を研究。双腕ロボットの動作生成、policy学習による作業学習にも取り組む。IROS2025・ROBOMECH2025で発表。高専での加工・ロボット製作の経験を持ち、シミュレーションから実機まで一貫して扱える。
+  summary: 多品種少量生産の組立自動化を目指し、各部品のワークフロー制約と動作コストを考慮した組立順序計画を研究。双腕ロボットの動作生成、policy学習による作業学習にも取り組む。RSJ2026・IROS2025・ROBOMECH2025で発表。高専での加工・ロボット製作の経験を持ち、シミュレーションから実機まで一貫して扱える。
 
   social_networks:
     - network: GitHub
