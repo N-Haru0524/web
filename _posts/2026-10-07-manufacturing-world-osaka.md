@@ -4,7 +4,7 @@ title: ものづくり ワールド［大阪］2026 見学
 date: 2026-10-07 10:00:00+0900
 description: インテックス大阪で開催された「ものづくり ワールド［大阪］2026」を見学しました。
 title_en: "Visiting Manufacturing World Osaka 2026"
-description_en: "I visited \"Manufacturing World Osaka 2026\" at INTEX Osaka."
+description_en: 'I visited "Manufacturing World Osaka 2026" at INTEX Osaka.'
 tags: 参加
 categories: conferences
 thumbnail: assets/img/mw_osaka2026.jpg
