@@ -1,0 +1,46 @@
+{% comment %}
+  日英切替版 CV（al_folio_cv の cv/render.liquid を上書き）．
+  日本語: _data/cv.yml，英語: _data/cv_en.yml を描画し，lang-ja / lang-en で出し分ける．
+{% endcomment %}
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">
+      {{ page.title }}
+      {% if page.cv_pdf %}
+        <a
+          {% if page.cv_pdf contains '://' %}
+            href="{{ page.cv_pdf }}"
+          {% else %}
+            href="{{ page.cv_pdf | relative_url }}"
+          {% endif %}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="float-right"
+        >
+          <i class="fa-solid fa-file-pdf"></i>
+        </a>
+      {% endif %}
+    </h1>
+    {% if page.description %}
+      <p class="post-description">{% include i18n.liquid ja=page.description en=page.description_en %}</p>
+    {% endif %}
+  </header>
+
+  <article>
+    <div class="cv lang-ja">
+      {% assign cv = site.data.cv.cv %}
+      {% assign id_suffix = '' %}
+      {% include cv/rendercv_body.liquid %}
+    </div>
+    <div class="cv lang-en">
+      {% if site.data.cv_en and site.data.cv_en.cv %}
+        {% assign cv = site.data.cv_en.cv %}
+      {% else %}
+        {% assign cv = site.data.cv.cv %}
+      {% endif %}
+      {% assign id_suffix = '-en' %}
+      {% include cv/rendercv_body.liquid %}
+    </div>
+  </article>
+</div>

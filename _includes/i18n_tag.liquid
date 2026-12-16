@@ -1,0 +1,3 @@
+{%- comment -%} タグ名の英訳（_data/i18n.yml の tags）を出し分ける {%- endcomment -%}
+{%- assign tag_en = site.data.i18n.tags[include.tag] -%}
+{%- include i18n.liquid ja=include.tag en=tag_en -%}

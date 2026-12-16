@@ -1,0 +1,103 @@
+# 英語版 CV（日本語版は _data/cv.yml）．構造は cv.yml と同じ RenderCV 形式．
+cv:
+  name: Haruto Nagai
+  label: M2 Student, Harada Lab., Osaka University
+  email: nagai[at]hlab.sys.es.osaka-u.ac.jp
+  location: Osaka, Japan
+  image: ""
+  summary: Aiming to automate assembly in high-mix, low-volume production, I study assembly sequence planning that considers per-part workflow constraints and robot motion costs. I also work on motion generation for dual-arm robots and task learning through policy learning. I have presented at RSJ2026, IROS2025, and ROBOMECH2025. With hands-on experience in machining and robot building from my KOSEN years, I can handle the whole pipeline from simulation to real robots.
+
+  social_networks:
+    - network: GitHub
+      username: N-Haru0524
+
+  sections:
+    Education:
+      - institution: Graduate School of Engineering Science, Osaka University (Harada Lab.)
+        location: Osaka, Japan
+        area: Robotics / Assembly Sequence Planning
+        studyType: Master's Program
+        start_date: 2025
+        end_date: Present
+
+      - institution: School of Engineering Science, Osaka University
+        location: Osaka, Japan
+        area: Systems Science
+        studyType: B.S.
+        start_date: 2023
+        end_date: 2025
+
+      - institution: National Institute of Technology (KOSEN), Maizuru College, Department of Control Engineering
+        location: Kyoto, Japan
+        area: Control Engineering
+        studyType: Associate Degree
+        start_date: 2018
+        end_date: 2023
+
+    Publications:
+      - title: Dual-Arm Assembly Planning with Visual Constraints and Precise Motion Correction (in Japanese)
+        authors:
+          - Haruto Nagai
+          - Weiwei Wan
+          - Hiroki Suemoto
+          - Kouichi Masaoka
+          - Kensuke Harada
+        publisher: The 44th Annual Conference of the Robotics Society of Japan (RSJ2026, Kanazawa)
+        releaseDate: 2026
+
+      - title: Assembly Sequence Planning Considering Robotic Motion Costs and Multi-Operation Constraints
+        authors:
+          - Haruto Nagai
+          - Weiwei Wan
+          - Hiroki Suemoto
+          - Kouichi Masaoka
+          - Kensuke Harada
+        publisher: IEEE/RSJ IROS 2025, Hangzhou, China
+        releaseDate: 2025
+
+      - title: Assembly Sequence Planning Considering Per-Part Workflow Constraints and Motion Costs (in Japanese)
+        authors:
+          - Haruto Nagai
+          - Weiwei Wan
+          - Hiroki Suemoto
+          - Kouichi Masaoka
+          - Kensuke Harada
+        publisher: JSME Conference on Robotics and Mechatronics 2025 (ROBOMECH2025, Yamagata)
+        releaseDate: 2025
+
+    Skills:
+      - name: Programming
+        icon: fa-solid fa-code
+        keywords: "Python, C++ (main languages for research and implementation)"
+
+      - name: Robotics & Simulation
+        icon: fa-solid fa-robot
+        keywords: "ROS2, MoveIt (integrated via isaacsim.ros2.bridge), Isaac Sim / Isaac Lab, Panda3D, Kawasaki RS007L (USD asset tuning, dual-arm setup)"
+
+      - name: Machine Learning
+        icon: fa-solid fa-brain
+        keywords: "Imitation learning (Behavior Cloning, Diffusion Policy), motion cost regression (ResNet-based), PyTorch (ResNet18 encoders, etc.)"
+
+      - name: CAD & 3D Design
+        icon: fa-solid fa-cube
+        keywords: "Fusion 360, Onshape, CadQuery, 3D printing (Bambu Lab H2D + AMS)"
+
+      - name: Dev Tools & Infrastructure
+        icon: fa-solid fa-screwdriver-wrench
+        keywords: "Git (Git Worktrees), Docker (parallel containers), VS Code (Tunnel), Tailscale, GPU environment setup (NVIDIA drivers / RTX series)"
+
+    Languages:
+      - name: Japanese
+        summary: Native
+
+      - name: English
+        summary: Reading / Writing
+
+    Interests:
+      - name: Research
+        icon: fa-solid fa-flask
+        keywords: "Assembly sequence planning, task planning, dual-arm motion generation, imitation learning"
+
+      - name: Technical
+        icon: fa-solid fa-microchip
+        keywords: "3D printing / CAD, machining, embedded control (ROS2 / Python / C++)"

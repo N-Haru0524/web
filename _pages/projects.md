@@ -3,6 +3,7 @@ layout: page
 title: projects
 permalink: /projects/
 description: 研究プロジェクト
+description_en: Research projects
 nav: true
 nav_order: 3
 display_categories: [research]
