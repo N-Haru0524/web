@@ -303,6 +303,10 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
+  # cssminify2 が calc() 内の var(--spacing) を var( -  - spacing) に壊し，
+  # .fixed-top の top:0 などが無効になる（ナビバーが下にずれる）ため CSS 圧縮は無効化．
+  # tailwind.css は生成時点で minify 済み，main.css は sass の compressed で圧縮される．
+  compress_css: false
   exclude: ["robots.txt", "assets/js/search/*.js"]
 
 # -----------------------------------------------------------------------------
